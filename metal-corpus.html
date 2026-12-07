@@ -25,8 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --steel: #5B6B73;
     --text-primary: #F2F2F0;
     --text-secondary: #A8ADB0;
-    --muted: #A8ADB0;
-    --accent: #E8A33D;
+    --line: rgba(91, 107, 115, 0.3);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -44,135 +43,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing: 0.02em;
   }
 
-  .mono {
-    font-family: 'IBM Plex Mono', monospace;
+  /* ---------- Slim header: just your name, back to home ---------- */
+  header {
+    padding: 1.5rem 3rem 0;
   }
 
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    border-bottom: 1px solid rgba(91, 107, 115, 0.3);
-  }
-
-  nav .logo {
+  header a {
     font-family: 'Oswald', sans-serif;
     font-weight: 600;
     font-size: 1.1rem;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  nav .nav-links a {
     color: var(--text-secondary);
     text-decoration: none;
-    margin-left: 2rem;
-    font-size: 0.95rem;
     transition: color 0.2s;
   }
 
-  nav .nav-links a:hover,
-  nav .nav-links a.active {
-    color: var(--amber);
-  }
+  header a:hover { color: var(--amber); }
 
+  /* ---------- Same left-aligned column as the homepage ---------- */
   main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 3rem 2rem 5rem;
+    max-width: 760px;
+    margin: 0;
+    padding: 2.5rem 3rem 2rem;
   }
 
-  .finding-hero {
-    text-align: center;
-    padding: 0 0 4rem;
+  /* ---------- Headline finding ---------- */
+  .project-logo {
+    width: 340px;
+    max-width: 90%;
+    height: auto;
+    margin-bottom: 1.5rem;
   }
 
-  .finding-hero .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    color: var(--steel);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+  .big-word {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 4.5rem;
+    color: var(--amber);
+    line-height: 1;
     margin-bottom: 0.75rem;
   }
 
-  .finding-hero .big-word {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    font-size: 6rem;
+  .sub-finding {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 560px;
+  }
+
+  .sub-finding strong { color: var(--text-primary); }
+
+  /* ---------- Sections (same heading style as homepage) ---------- */
+  section { margin-top: 3.5rem; }
+
+  section h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     color: var(--amber);
-    line-height: 1;
-    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
   }
 
-  .finding-hero .sub-finding {
-    color: var(--text-secondary);
-    font-size: 1.15rem;
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .finding-hero .sub-finding strong {
-    color: var(--text-primary);
-  }
-
-  /* ---- Project summary ---- */
-  .summary {
-    margin-bottom: 3.5rem;
-  }
-
-  .summary p {
+  section p {
     color: var(--text-secondary);
     margin-bottom: 1rem;
   }
 
+  /* ---------- Stats ---------- */
   .stats-row {
     display: flex;
-    justify-content: center;
     gap: 2.5rem;
-    margin: 2rem 0;
+    margin: 1.75rem 0;
     flex-wrap: wrap;
-    text-align: center;
   }
 
-  .stat {
-    font-family: 'IBM Plex Mono', monospace;
-  }
+  .stat { font-family: 'IBM Plex Mono', monospace; }
 
-  .stat .stat-number {
+  .stat-number {
     display: block;
-    font-size: 1.75rem;
-    color: var(--amber);
+    font-size: 1.5rem;
+    color: var(--text-primary);
     font-weight: 500;
   }
 
-  .stat .stat-label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--steel);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
   }
 
-  /* ---- Video section ---- */
-  .video-section {
-    margin-bottom: 3.5rem;
+  .wordcloud-img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--line);
   }
 
-  .video-section h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-    text-align: center;
-  }
-
+  /* ---------- Video ---------- */
   .video-wrapper {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    padding-bottom: 56.25%; /* 16:9 */
     height: 0;
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: hidden;
-    border: 1px solid rgba(91, 107, 115, 0.3);
+    border: 1px solid var(--line);
   }
 
   .video-wrapper iframe {
@@ -184,73 +159,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: none;
   }
 
-  /* ---- Notebook / findings section ---- */
-  .notebook-section {
-    text-align: center;
-    padding: 2.5rem;
-    border: 1px solid rgba(91, 107, 115, 0.3);
-    border-radius: 8px;
-  }
-
-  .notebook-section h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .notebook-section p {
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-  }
-
-  .cta-button {
-    display: inline-block;
-    background: var(--amber);
-    color: var(--bg);
-    text-decoration: none;
-    padding: 0.75rem 2rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    transition: opacity 0.2s;
-  }
-
-  .cta-button:hover {
-    opacity: 0.85;
-  }
-
-  .cta-button.secondary {
-    background: transparent;
-    border: 1px solid var(--amber);
-    color: var(--amber);
-    margin-left: 1rem;
-  }
-
-  .wordcloud-img {
-    width: 100%;
-    max-width: 760px;
-    border-radius: 8px;
-    margin: 1.5rem 0;
-    border: 1px solid rgba(91, 107, 115, 0.3);
-  }
-
-  footer {
-    text-align: center;
-    padding: 3rem 1rem;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
+  /* ---------- Plain text links (replace the pill buttons) ---------- */
+  .text-links {
     font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--steel);
   }
+
+  .text-links a,
+  footer a {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--steel);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .text-links a:hover,
+  footer a:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+
+  /* ---------- Footer (matches homepage) ---------- */
+  footer {
+    max-width: 664px;
+    margin: 4rem 0 0 3rem;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--steel);
+  }
+
+  footer a { color: var(--text-secondary); }
 
   @media (max-width: 600px) {
-    .finding-hero .big-word { font-size: 3.5rem; }
-    nav { padding: 1.25rem 1.5rem; }
-    nav .nav-links a { margin-left: 1rem; font-size: 0.85rem; }
+    header { padding: 1.25rem 1.5rem 0; }
+    main { padding: 2rem 1.5rem 2rem; }
+    footer { margin: 3rem 1.5rem 0; }
+    .big-word { font-size: 3.25rem; }
     .stats-row { gap: 1.5rem; }
-    .cta-button.secondary { margin-left: 0; margin-top: 0.75rem; display: inline-block; }
-    .project-logo {
-      max-width: 90%;
-      height: auto;
-    }
   }
 </style>
 </head>
@@ -259,29 +207,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5QJQ5GD"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
- 
-<nav>
-  <a href="index.html" class="logo">WILLIAM ANDERSON</a>
-  <div class="nav-links">
-    <a href="metal-corpus.html" class="active">The Metal Corpus</a>
-    <a href="certifications.html">Certifications</a>
-  </div>
-</nav>
+
+<header>
+  <a href="index.html">William Anderson</a>
+</header>
 
 <main>
 
-  <section class="finding-hero">
-    <div class="eyebrow">The Metal Corpus</div>
-    <img class="project-logo" src="assets/TheMetalCorpusLogoWhite.png" alt="The Metal Corpus" width="450">
+  <div class="finding">
+    <img class="project-logo" src="assets/TheMetalCorpusLogoWhite.png" alt="The Metal Corpus">
     <div class="big-word">"life"</div>
     <p class="sub-finding">
       The most common meaningful word across heavy metal lyrics,
       <strong>not "death."</strong> Ten of thirteen subgenres agree.
       Only black metal actually leads with "death."
     </p>
-  </section>
+  </div>
 
   <section class="summary">
+    <h2>The Project</h2>
     <p>
       The Metal Corpus is a data pipeline that collects, cleans, and analyzes lyrics
       from over 1,100 heavy metal bands across 13 subgenres, built to answer a question
@@ -307,41 +251,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <img src="assets/MetalVocabWordCloudLarge.png" alt="Metal Vocab Word Cloud" class="wordcloud-img">
   </section>
-
 <!--
-  <section class="video-section">
-    <h3>Walkthrough</h3>
-    <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0;">
-      <iframe src="https://www.loom.com/embed/f26b6c513f6b42e7bc3fee282381ffec" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+  <section>
+    <h2>Walkthrough</h2>
+    <div class="video-wrapper">
+      <iframe src="https://www.loom.com/embed/f26b6c513f6b42e7bc3fee282381ffec" allowfullscreen></iframe>
     </div>
   </section>
 -->
-  
-  <section class="notebook-section">
-    <h3>The Full Analysis</h3>
+  <section>
+    <h2>The Full Analysis</h2>
     <p>
       Three metrics, three different answers: the most used word, the most
       disproportionately "metal" word, and the most universally "metal" word
-      across every subgenre. The full breakdown with tables, word clouds, 
+      across every subgenre. The full breakdown with tables, word clouds,
       my methodology, and more lives in the notebook.
     </p>
-    <a href="https://github.com/wanderson33245/The-Metal-Corpus/blob/main/The%20Metal%20Corpus.ipynb" class="cta-button" target="_blank">View the Notebook</a>
-    <a href="https://github.com/wanderson33245/The-Metal-Corpus" class="cta-button secondary" target="_blank">GitHub Repo</a>
+    <div class="text-links">
+      <a href="https://github.com/wanderson33245/The-Metal-Corpus/blob/main/The%20Metal%20Corpus.ipynb" target="_blank" rel="noopener noreferrer">View the notebook →</a> ·
+      <a href="https://github.com/wanderson33245/The-Metal-Corpus" target="_blank" rel="noopener noreferrer">GitHub repo →</a>
+    </div>
   </section>
 
-  <section class="notebook-section">
-    <h3>Guess the Subgenre</h3>
+  <section>
+    <h2>Guess the Subgenre</h2>
     <p>
       While making the subgenre-unique words table, I found that I could often identify the subgenre without needing to rely on the row name.
       I had some fun with it, so I created a quick game centered around that concept:
     </p>
-    <a href="subgenre-game.html" class="cta-button">Play the Game</a>
+    <div class="text-links">
+      <a href="subgenre-game.html">Play the game →</a>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  © 2026 William Anderson
+  <a href="certifications.html">Certifications</a> · Last updated Dec 2026 · © 2026 William Anderson
 </footer>
 
 </body>
