@@ -1,294 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="format-detection" content="telephone=no">
-<link rel="icon" type="image/png" href="assets/favicon2.png">
-<meta property="og:title" content="The Metal Corpus | William Anderson">
-<meta property="og:description" content="The most common word in heavy metal isn't 'death', it's 'life'. A data pipeline analyzing lyrics from 1,100+ bands.">
-<meta property="og:image" content="https://wandersondata.com/assets/TheMetalCorpusLogoGold.jpg">
-<meta property="og:url" content="https://wandersondata.com/metal-corpus.html">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-M5QJQ5GD');</script>
-<!-- End Google Tag Manager -->
-<title>The Metal Corpus | William Anderson</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0B0B0C;
-    --amber: #E8A33D;
-    --steel: #5B6B73;
-    --text-primary: #F2F2F0;
-    --text-secondary: #A8ADB0;
-    --line: rgba(91, 107, 115, 0.3);
-  }
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" href="assets/favicon2.png">
+    <meta property="og:title" content="The Metal Corpus | William Anderson">
+    <meta property="og:description" content="The most common word in heavy metal isn't 'death', it's 'life'. A data pipeline analyzing lyrics from 1,100+ bands.">
+    <meta property="og:image" content="https://wandersondata.com/assets/TheMetalCorpusLogoGold.jpg">
+    <meta property="og:url" content="https://wandersondata.com/metal-corpus.html">
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-M5QJQ5GD');</script>
+    <!-- End Google Tag Manager -->
+    
+    <title>The Metal Corpus | William Anderson</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #0B0B0C;
+        --amber: #E8A33D;
+        --steel: #5B6B73;
+        --text-primary: #F2F2F0;
+        --text-secondary: #B9BABE;
+        --text-muted: #8E9BA2;       /* kind of text-tertiary */
+        --line: rgba(91, 107, 115, 0.3);
+      }
 
-  body {
-    background: var(--bg);
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-  }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  h1, h2, h3 {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
+      body {
+        background: var(--bg);
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+      }
 
-  /* ---------- Slim header: just your name, back to home ---------- */
-  header {
-    padding: 1.5rem 3rem 0;
-  }
+      h1, h2, h3 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
 
-  header a {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+      /* ---------- Slim header: just your name, back to home ---------- */
+      header {
+        padding: 1.5rem 3rem 0;
+      }
 
-  header a:hover { color: var(--amber); }
+      header a {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
 
-  /* ---------- Same left-aligned column as the homepage ---------- */
-  main {
-    max-width: 760px;
-    margin: 0;
-    padding: 2.5rem 3rem 2rem;
-  }
+      header a:hover { color: var(--amber); }
 
-  /* ---------- Headline finding ---------- */
-  .project-logo {
-    width: 340px;
-    max-width: 90%;
-    height: auto;
-    margin-bottom: 1.5rem;
-  }
+      /* ---------- Same left-aligned column as the homepage ---------- */
+      main {
+        max-width: 760px;
+        margin: 0;
+        padding: 2.5rem 3rem 2rem;
+      }
 
-  .big-word {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    font-size: 4.5rem;
-    color: var(--amber);
-    line-height: 1;
-    margin-bottom: 0.75rem;
-  }
+      /* ---------- Headline finding ---------- */
+      .project-logo {
+        width: 340px;
+        max-width: 90%;
+        height: auto;
+        margin-bottom: 1.5rem;
+      }
 
-  .sub-finding {
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    max-width: 560px;
-  }
+      .big-word {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        font-size: 4.5rem;
+        color: var(--amber);
+        line-height: 1;
+        margin-bottom: 0.75rem;
+      }
 
-  .sub-finding strong { color: var(--text-primary); }
+      .sub-finding {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        max-width: 560px;
+      }
 
-  /* ---------- Sections (same heading style as homepage) ---------- */
-  section { margin-top: 3.5rem; }
+      .sub-finding strong { color: var(--text-primary); }
 
-  section h2 {
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--amber);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
+      /* ---------- Sections (same heading style as homepage) ---------- */
+      section { margin-top: 3.5rem; }
 
-  section p {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-  }
+      section h2 {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--amber);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
 
-  /* ---------- Stats ---------- */
-  .stats-row {
-    display: flex;
-    gap: 2.5rem;
-    margin: 1.75rem 0;
-    flex-wrap: wrap;
-  }
+      section p {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
 
-  .stat { font-family: 'IBM Plex Mono', monospace; }
+      /* ---------- Stats ---------- */
+      .stats-row {
+        display: flex;
+        gap: 2.5rem;
+        margin: 1.75rem 0;
+        flex-wrap: wrap;
+      }
 
-  .stat-number {
-    display: block;
-    font-size: 1.5rem;
-    color: var(--text-primary);
-    font-weight: 500;
-  }
+      .stat { font-family: 'IBM Plex Mono', monospace; }
 
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--steel);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
+      .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
 
-  .wordcloud-img {
-    width: 100%;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-  }
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--steel);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
 
-  /* ---------- Video ---------- */
-  .video-wrapper {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-  }
+      .wordcloud-img {
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+      }
 
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
+      /* ---------- Video ---------- */
+      .video-wrapper {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* 16:9 */
+        height: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
 
-  /* ---------- Plain text links (replace the pill buttons) ---------- */
-  .text-links {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--steel);
-  }
+      .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
 
-  .text-links a,
-  footer a {
-    color: var(--text-primary);
-    text-decoration: none;
-    border-bottom: 1px solid var(--steel);
-    transition: color 0.2s, border-color 0.2s;
-  }
+      /* ---------- Plain text links (replace the pill buttons) ---------- */
+      .text-links {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.9rem;
+        color: var(--steel);
+      }
 
-  .text-links a:hover,
-  footer a:hover {
-    color: var(--amber);
-    border-color: var(--amber);
-  }
+      .text-links a,
+      footer a {
+        color: var(--text-primary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--steel);
+        transition: color 0.2s, border-color 0.2s;
+      }
 
-  /* ---------- Footer (matches homepage) ---------- */
-  footer {
-    max-width: 664px;
-    margin: 4rem 0 0 3rem;
-    padding: 1.5rem 0 3rem;
-    border-top: 1px solid var(--line);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--steel);
-  }
+      .text-links a:hover,
+      footer a:hover {
+        color: var(--amber);
+        border-color: var(--amber);
+      }
 
-  footer a { color: var(--text-secondary); }
+      /* ---------- Footer (matches homepage) ---------- */
+      footer {
+        max-width: 664px;
+        margin: 4rem 0 0 3rem;
+        padding: 1.5rem 0 3rem;
+        border-top: 1px solid var(--line);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.8rem;
+        color: var(--steel);
+      }
 
-  @media (max-width: 600px) {
-    header { padding: 1.25rem 1.5rem 0; }
-    main { padding: 2rem 1.5rem 2rem; }
-    footer { margin: 3rem 1.5rem 0; }
-    .big-word { font-size: 3.25rem; }
-    .stats-row { gap: 1.5rem; }
-  }
-</style>
-</head>
-<body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5QJQ5GD"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+      footer a { color: var(--text-secondary); }
 
-<header>
-  <a href="index.html">William Anderson</a>
-</header>
+      @media (max-width: 600px) {
+        header { padding: 1.25rem 1.5rem 0; }
+        main { padding: 2rem 1.5rem 2rem; }
+        footer { margin: 3rem 1.5rem 0; }
+        .big-word { font-size: 3.25rem; }
+        .stats-row { gap: 1.5rem; }
+      }
+    </style>
+  </head>
+  <body>
 
-<main>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5QJQ5GD"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
-  <div class="finding">
-    <img class="project-logo" src="assets/TheMetalCorpusLogoWhite.png" alt="The Metal Corpus">
-    <div class="big-word">"life"</div>
-    <p class="sub-finding">
-      The most common meaningful word across heavy metal lyrics,
-      <strong>not "death."</strong> Ten of thirteen subgenres agree.
-      Only black metal actually leads with "death."
-    </p>
-  </div>
+    <header>
+      <a href="index.html">William Anderson</a>
+    </header>
 
-  <section class="summary">
-    <h2>The Project</h2>
-    <p>
-      The Metal Corpus is a data pipeline that collects, cleans, and analyzes lyrics
-      from over 1,100 heavy metal bands across 13 subgenres, built to answer a question
-      I've had for years: what does the genre actually talk about?
-    </p>
-    <div class="stats-row">
-      <div class="stat">
-        <span class="stat-number">1,113</span>
-        <span class="stat-label">Bands</span>
+    <main>
+
+      <div class="finding">
+        <img class="project-logo" src="assets/TheMetalCorpusLogoWhite.png" alt="The Metal Corpus">
+        <div class="big-word">"life"</div>
+        <p class="sub-finding">
+          The most common meaningful word across heavy metal lyrics,
+          <strong>not "death."</strong> Ten of thirteen subgenres agree.
+          Only black metal actually leads with "death."
+        </p>
       </div>
-      <div class="stat">
-        <span class="stat-number">63,647</span>
-        <span class="stat-label">Songs</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">44</span>
-        <span class="stat-label">Countries</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">16.6M</span>
-        <span class="stat-label">Words</span>
-      </div>
-    </div>
-    <img src="assets/MetalVocabWordCloudLarge.png" alt="Metal Vocab Word Cloud" class="wordcloud-img">
-  </section>
-<!--
-  <section>
-    <h2>Walkthrough</h2>
-    <div class="video-wrapper">
-      <iframe src="https://www.loom.com/embed/f26b6c513f6b42e7bc3fee282381ffec" allowfullscreen></iframe>
-    </div>
-  </section>
--->
-  <section>
-    <h2>The Full Analysis</h2>
-    <p>
-      Three metrics, three different answers: the most used word, the most
-      disproportionately "metal" word, and the most universally "metal" word
-      across every subgenre. The full breakdown with tables, word clouds,
-      my methodology, and more lives in the notebook.
-    </p>
-    <div class="text-links">
-      <a href="https://github.com/wanderson33245/The-Metal-Corpus/blob/main/The%20Metal%20Corpus.ipynb" target="_blank" rel="noopener noreferrer">View the notebook →</a> ·
-      <a href="https://github.com/wanderson33245/The-Metal-Corpus" target="_blank" rel="noopener noreferrer">GitHub repo →</a>
-    </div>
-  </section>
 
-  <section>
-    <h2>Guess the Subgenre</h2>
-    <p>
-      While making the subgenre-unique words table, I found that I could often identify the subgenre without needing to rely on the row name.
-      I had some fun with it, so I created a quick game centered around that concept:
-    </p>
-    <div class="text-links">
-      <a href="subgenre-game.html">Play the game →</a>
-    </div>
-  </section>
+      <section class="summary">
+        <h2>The Project</h2>
+        <p>
+          The Metal Corpus is a data pipeline that collects, cleans, and analyzes lyrics
+          from over 1,100 heavy metal bands across 13 subgenres, built to answer a question
+          I've had for years: what does the genre actually talk about?
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-number">1,113</span>
+            <span class="stat-label">Bands</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">63,647</span>
+            <span class="stat-label">Songs</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">44</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">16.6M</span>
+            <span class="stat-label">Words</span>
+          </div>
+        </div>
+        <img src="assets/MetalVocabWordCloudLarge.png" alt="Metal Vocab Word Cloud" class="wordcloud-img">
+      </section>
+    <!--
+      <section>
+        <h2>Walkthrough</h2>
+        <div class="video-wrapper">
+          <iframe src="https://www.loom.com/embed/f26b6c513f6b42e7bc3fee282381ffec" allowfullscreen></iframe>
+        </div>
+      </section>
+    -->
+      <section>
+        <h2>The Full Analysis</h2>
+        <p>
+          Three metrics, three different answers: the most used word, the most
+          disproportionately "metal" word, and the most universally "metal" word
+          across every subgenre. The full breakdown with tables, word clouds,
+          my methodology, and more lives in the notebook.
+        </p>
+        <div class="text-links">
+          <a href="https://github.com/wanderson33245/The-Metal-Corpus/blob/main/The%20Metal%20Corpus.ipynb" target="_blank" rel="noopener noreferrer">View the notebook →</a> ·
+          <a href="https://github.com/wanderson33245/The-Metal-Corpus" target="_blank" rel="noopener noreferrer">GitHub repo →</a>
+        </div>
+      </section>
 
-</main>
+      <section>
+        <h2>Guess the Subgenre</h2>
+        <p>
+          While making the subgenre-unique words table, I found that I could often identify the subgenre without needing to rely on the row name.
+          I had some fun with it, so I created a quick game centered around that concept:
+        </p>
+        <div class="text-links">
+          <a href="subgenre-game.html">Play the game →</a>
+        </div>
+      </section>
 
-<footer>
-  <a href="certifications.html">Certifications</a> - Last updated Dec 2026 - © 2026 William Anderson
-</footer>
+    </main>
 
-</body>
+    <footer>
+      <a href="certifications.html" style="color:white">Certifications</a> - Last updated Jan 2027 - © 2027 William Anderson
+    </footer>
+
+  </body>
 </html>
